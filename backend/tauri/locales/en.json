@@ -1,6 +1,7 @@
 {
   "_version": 1,
   "tray": {
+    "open_chatgpt": "Open ChatGPT via Clash",
     "copy_env": {
       "cmd": "Copy Env (Cmd)",
       "ps": "Copy Env (Pwsh)",
@@ -135,6 +136,17 @@
         "recovery": "Copy the details and submit an issue with the version and logs."
       }
     }
+  },
+  "chatgpt": {
+    "missing": "ChatGPT.app was not found in Applications.",
+    "unavailable": "The active Clash core could not be verified on its mixed port. Start the core and try again.",
+    "probe": "The proxy could not reach ChatGPT. Check the selected node or proxy rules.",
+    "wait": "ChatGPT is open. Wait for you to quit it and then open it through Clash? Save your work before pressing ⌘Q in ChatGPT. Quitting may interrupt remote tasks. Waiting stops after five minutes.",
+    "timeout": "The five-minute wait ended. The current session was left open.",
+    "changed": "ChatGPT restarted during the check. Try again from the tray.",
+    "failed": "macOS could not open ChatGPT.",
+    "unconfirmed": "The app opened, but its network connection to Clash is not confirmed. Try a request and check the Connections view.",
+    "inspect": "Could not check whether ChatGPT is running. No app was closed."
   },
   "setting": {
     "connection": {

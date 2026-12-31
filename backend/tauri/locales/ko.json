@@ -1,6 +1,7 @@
 {
   "_version": 1,
   "tray": {
+    "open_chatgpt": "Clash를 통해 ChatGPT 열기",
     "copy_env": {
       "cmd": "환경 변수 복사 (CMD)",
       "ps": "환경 변수 복사 (Pwsh)",
@@ -135,6 +136,17 @@
         "recovery": "세부 정보를 복사하고 버전 및 로그와 함께 문제를 제출하세요."
       }
     }
+  },
+  "chatgpt": {
+    "missing": "응용 프로그램에서 ChatGPT.app을 찾을 수 없습니다.",
+    "unavailable": "Clash 코어의 혼합 포트를 확인할 수 없습니다. 코어 상태를 확인하세요.",
+    "probe": "프록시를 통해 ChatGPT에 연결할 수 없습니다. 노드와 규칙을 확인하세요.",
+    "wait": "ChatGPT가 종료될 때까지 기다렸다가 Clash를 통해 다시 열까요? 작업을 저장하고 ChatGPT에서 ⌘Q를 누르세요. 원격 작업이 중단될 수 있습니다. 최대 5분간 기다립니다.",
+    "timeout": "5분이 지났습니다. 현재 세션을 유지합니다.",
+    "changed": "확인 도중 ChatGPT가 다시 시작되었습니다. 다시 시도하세요.",
+    "failed": "ChatGPT를 열 수 없습니다.",
+    "unconfirmed": "ChatGPT를 열었지만 Clash 연결이 확인되지 않았습니다. 요청을 보낸 후 연결을 확인하세요.",
+    "inspect": "ChatGPT 실행 여부를 확인할 수 없습니다. 앱을 종료하지 않았습니다."
   },
   "setting": {
     "connection": {

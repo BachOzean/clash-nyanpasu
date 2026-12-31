@@ -1,6 +1,7 @@
 {
   "_version": 1,
   "tray": {
+    "open_chatgpt": "Clash 経由で ChatGPT を開く",
     "copy_env": {
       "cmd": "環境変数をコピー (Cmd)",
       "ps": "環境変数をコピー (Pwsh)",
@@ -135,6 +136,17 @@
         "recovery": "詳細をコピーし、バージョンとログを添えて問題を報告してください。"
       }
     }
+  },
+  "chatgpt": {
+    "missing": "アプリケーションに ChatGPT.app が見つかりません。",
+    "unavailable": "Clash コアの混合ポートを確認できません。コアを確認してください。",
+    "probe": "プロキシ経由で ChatGPT に接続できません。ノードとルールを確認してください。",
+    "wait": "ChatGPT の終了を待って Clash 経由で開きますか？作業を保存して ChatGPT で ⌘Q を押してください。リモート作業が中断される場合があります。最大 5 分待機します。",
+    "timeout": "5 分経過しました。現在のセッションはそのままです。",
+    "changed": "確認中に ChatGPT が再起動しました。もう一度お試しください。",
+    "failed": "ChatGPT を開けませんでした。",
+    "unconfirmed": "ChatGPT は開きましたが、Clash への接続を確認できません。リクエストを送信して接続を確認してください。",
+    "inspect": "ChatGPT の起動状態を確認できません。アプリは終了していません。"
   },
   "setting": {
     "connection": {

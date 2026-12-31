@@ -30,6 +30,9 @@ mod display;
 mod executor;
 pub mod icon;
 pub mod proxies;
+
+#[cfg(target_os = "macos")]
+mod chatgpt;
 use self::{
     display::{Paint, ProxySection, Publication, Shown, TrayDisplay},
     executor::{Step, TrayQueue, TrayTarget},
@@ -55,6 +58,9 @@ pub struct TrayState<R: Runtime> {
     /// the live menu may have changed leaves it unknown until a rebuild
     /// completes.
     display: Mutex<TrayDisplay<Attached<R>>>,
+    /// Repeated clicks must not start multiple launch requests while waiting for Quit.
+    #[cfg(target_os = "macos")]
+    chatgpt: std::sync::Arc<tokio::sync::Mutex<()>>,
 }
 
 /// A menu the tray icon holds, and the mode the icon was built for.
@@ -79,6 +85,8 @@ impl<R: Runtime> TrayState<R> {
             view: Mutex::new(view),
             queue: Mutex::new(TrayQueue::default()),
             display: Mutex::new(TrayDisplay::new()),
+            #[cfg(target_os = "macos")]
+            chatgpt: Default::default(),
         }
     }
 }
@@ -248,9 +256,10 @@ impl Tray {
         view: &TrayView,
     ) -> Result<(Menu<R>, ProxySection)> {
         let version = env!("NYANPASU_VERSION");
-        let (menu, section) = MenuBuilder::new(app_handle)
-            .text("open_window", t!("tray.dashboard"))
-            .setup_proxies(app_handle, view)?; // Setup the proxies menu
+        let menu = MenuBuilder::new(app_handle).text("open_window", t!("tray.dashboard"));
+        #[cfg(target_os = "macos")]
+        let menu = menu.text(chatgpt::ACTION, t!("tray.open_chatgpt"));
+        let (menu, section) = menu.setup_proxies(app_handle, view)?;
         let mut menu = menu
             .separator()
             .check("rule_mode", t!("tray.rule_mode"))
@@ -526,6 +535,8 @@ impl Tray {
             "direct_mode" => dispatch_action(app_handle, HotkeyAction::ClashModeDirect),
             "script_mode" => dispatch_action(app_handle, HotkeyAction::ClashModeScript),
 
+            #[cfg(target_os = "macos")]
+            chatgpt::ACTION => chatgpt::request(app_handle),
             "open_window" => {
                 // Not on the main thread: building a window from a main-thread
                 // handler can deadlock on Windows.

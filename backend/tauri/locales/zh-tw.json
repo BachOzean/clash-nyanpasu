@@ -1,6 +1,7 @@
 {
   "_version": 1,
   "tray": {
+    "open_chatgpt": "透過 Clash 開啟 ChatGPT",
     "copy_env": {
       "cmd": "複製環境變數 (Cmd)",
       "ps": "複製環境變數 (Pwsh)",
@@ -135,6 +136,17 @@
         "recovery": "請複製詳細資訊，並附上版本與日誌回報問題。"
       }
     }
+  },
+  "chatgpt": {
+    "missing": "在「應用程式」中找不到 ChatGPT.app。",
+    "unavailable": "無法確認 Clash 核心正在監聽混合連接埠。請檢查核心狀態。",
+    "probe": "無法透過代理連線至 ChatGPT。請檢查節點和規則。",
+    "wait": "ChatGPT 已開啟。要等你手動結束後再透過 Clash 開啟嗎？請先儲存工作，再到 ChatGPT 按 ⌘Q。結束可能中斷遠端任務，最多等待 5 分鐘。",
+    "timeout": "已等待 5 分鐘，現有工作階段保持不變。",
+    "changed": "檢查時 ChatGPT 已重新啟動，請再試一次。",
+    "failed": "macOS 無法開啟 ChatGPT。",
+    "unconfirmed": "ChatGPT 已開啟，尚未確認桌面程式已連線至 Clash。請發出請求後檢查連線。",
+    "inspect": "無法確認 ChatGPT 是否執行中。沒有關閉任何應用程式。"
   },
   "setting": {
     "connection": {
