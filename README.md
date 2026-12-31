@@ -4,6 +4,13 @@
 
 <h1 align="center">Clash Nyanpasu</h1>
 
+> **Unofficial macOS fork · 通过 Clash 打开 ChatGPT**
+>
+> The `macos-chatgpt` branch adds **Open ChatGPT via Clash** to the macOS menu bar.
+> The download links below point to upstream releases. To use the menu action, build this branch.
+>
+> [使用与构建说明](docs/macos-chatgpt.md) · [同步上游更新](docs/macos-chatgpt.md#同步上游更新) · [Compare main with this branch](https://github.com/BachOzean/clash-nyanpasu/compare/macos-chatgpt...main)
+
 <p align="center">
   A multi-core proxy manager with traffic insights and a Material You interface.
 </p>
